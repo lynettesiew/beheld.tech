@@ -32,7 +32,7 @@ const expectations = [
   {
     number: "01",
     title: "Discover your potential",
-    body: "Explore marketable strengths, valuable skills and opportunities aligned with your ambitions.",
+    body: "What you enjoy, your talent and where the opportunities are.",
     numberColor: "text-moss",
   },
   {
@@ -62,23 +62,31 @@ const activities = [
   "Workshops & experiences",
 ];
 
+const roles = [
+  "Software engineers",
+  "Data engineers",
+  "ML engineers",
+  "Product managers",
+  "Product designers",
+];
+
 const pillars = [
   {
     number: "01",
     title: "The system",
-    body: "A playbook turned into concrete next steps, personalized to you — not a generic list everyone gets.",
+    body: "A plan built around what you enjoy, your talent, your experience and your capacity.",
     numberColor: "text-ochre",
   },
   {
     number: "02",
     title: "The accountability",
-    body: "A peer group and weekly check-ins that keep you accountable, plus connections to coaches when you want one.",
+    body: "Scheduled check-ins with a peer group — plus coaches when you want one.",
     numberColor: "text-ochre",
   },
   {
     number: "03",
     title: "The learnings",
-    body: "Lessons from women who've actually leveled up, consulted and built businesses.",
+    body: "Hands-on workshops and real events, building alongside women who've done this.",
     numberColor: "text-ochre",
   },
 ];
@@ -103,21 +111,6 @@ export default function Home() {
           build greater financial independence, within and beyond their
           careers.
         </p>
-        <div className="flex items-center justify-center flex-wrap gap-x-3.5 gap-y-1.5 max-w-xl mt-5">
-          {[
-            "Software engineers",
-            "Data engineers",
-            "ML engineers",
-            "Product managers",
-            "Product designers",
-          ].map((role) => (
-            <span key={role} className="flex items-center gap-3.5">
-              <span className="font-semibold text-[14px] text-sage">{role}</span>
-              <span className="w-[3px] h-[3px] rounded-full bg-hairline" />
-            </span>
-          ))}
-          <span className="font-semibold italic text-[14px] text-sage">and beyond</span>
-        </div>
         <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 mt-10">
           <Link
             href="/apply"
@@ -171,6 +164,34 @@ export default function Home() {
         </p>
       </section>
 
+      <section className="flex flex-col items-center w-full px-6 sm:px-16 py-24 sm:py-36 bg-ink text-center">
+        <span className="text-[13px] tracking-[0.08em] uppercase font-semibold text-ochre">
+          What makes us different
+        </span>
+        <h2 className="font-display font-medium text-[32px] sm:text-[56px] leading-tight tracking-tight text-bone mt-5">
+          Less content. More next steps.
+        </h2>
+        <p className="font-body text-[16px] sm:text-[18px] leading-relaxed text-bone opacity-70 max-w-2xl mt-6">
+          Built from what&apos;s actually worked for women who&apos;ve done
+          this — then matched to you.
+        </p>
+        <div className="flex flex-col sm:flex-row w-full max-w-3xl gap-8 sm:gap-12 mt-14 text-left">
+          {pillars.map((p) => (
+            <div key={p.number} className="flex flex-col flex-1">
+              <span className={`font-display italic text-[18px] ${p.numberColor}`}>
+                {p.number}
+              </span>
+              <h3 className="font-display font-medium text-[22px] text-bone mt-3.5">
+                {p.title}
+              </h3>
+              <p className="font-body text-[15px] leading-relaxed text-bone opacity-70 mt-2.5">
+                {p.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section id="community" className="flex flex-col w-full px-6 sm:px-16 pt-24 sm:pt-36">
         <span className="text-[13px] tracking-[0.08em] uppercase font-semibold text-sage">
           What you can expect
@@ -213,6 +234,15 @@ export default function Home() {
             NYC venture hackathons, workshops and creative sessions designed
             to help women get unstuck and move ideas forward.
           </p>
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 max-w-md mt-5">
+            {roles.map((role) => (
+              <span key={role} className="flex items-center gap-3.5">
+                <span className="font-semibold text-[14px] text-sage">{role}</span>
+                <span className="w-[3px] h-[3px] rounded-full bg-hairline" />
+              </span>
+            ))}
+            <span className="font-semibold italic text-[14px] text-sage">and beyond</span>
+          </div>
           <Link
             href="/events"
             className="font-semibold text-[17px] underline decoration-hairline underline-offset-4 mt-8"
@@ -228,36 +258,6 @@ export default function Home() {
             >
               <span className="w-2 h-2 rounded-full bg-moss shrink-0" />
               <span className="font-display text-[24px]">{a}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="flex flex-col items-center w-full px-6 sm:px-16 py-24 sm:py-36 bg-ink text-center">
-        <span className="text-[13px] tracking-[0.08em] uppercase font-semibold text-ochre">
-          What makes us different
-        </span>
-        <h2 className="font-display font-medium text-[32px] sm:text-[56px] leading-tight tracking-tight text-bone mt-5">
-          Less content. More next steps.
-        </h2>
-        <p className="font-body text-[16px] sm:text-[18px] leading-relaxed text-bone opacity-70 max-w-2xl mt-6">
-          We learn from women who&apos;ve actually done this, personalize it
-          into a system you can execute, and keep you accountable with a peer
-          group — plus connections to coaches when you want one — all
-          customized to your capacity.
-        </p>
-        <div className="flex flex-col sm:flex-row w-full max-w-3xl gap-8 sm:gap-12 mt-14 text-left">
-          {pillars.map((p) => (
-            <div key={p.number} className="flex flex-col flex-1">
-              <span className={`font-display italic text-[18px] ${p.numberColor}`}>
-                {p.number}
-              </span>
-              <h3 className="font-display font-medium text-[22px] text-bone mt-3.5">
-                {p.title}
-              </h3>
-              <p className="font-body text-[15px] leading-relaxed text-bone opacity-70 mt-2.5">
-                {p.body}
-              </p>
             </div>
           ))}
         </div>
