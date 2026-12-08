@@ -8,8 +8,7 @@ const navLinks = [
   { label: "Membership", href: "/membership" },
 ];
 
-// TODO: replace with the real Luma calendar id before launch (see README).
-const LUMA_CALENDAR_EMBED_SRC = "https://lu.ma/embed/calendar/cal-REPLACE_WITH_LUMA_CALENDAR_ID/events";
+const LUMA_CALENDAR_EMBED_SRC = "https://luma.com/embed/calendar/cal-Ehd0gqqugtHhjEO/events";
 
 export default function Events() {
   return (
