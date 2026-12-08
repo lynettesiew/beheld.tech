@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -11,10 +12,11 @@ const navLinks = [
 
 const team = [
   {
-    initials: "AC",
-    name: "Amara Chen",
+    initials: "LS",
+    photo: "/team/lynette.jpg",
+    name: "Lynette Siew",
     role: "Founder & CEO",
-    bio: "Former staff engineer turned founder, obsessed with helping women see their own leverage.",
+    bio: "Product manager at a Fortune 100, obsessed with helping women build financial leverage.",
     bg: "bg-moss",
     fg: "text-bone",
   },
@@ -73,6 +75,7 @@ const board = [
 
 function PersonCard({
   initials,
+  photo,
   name,
   role,
   bio,
@@ -80,6 +83,7 @@ function PersonCard({
   fg,
 }: {
   initials: string;
+  photo?: string;
   name: string;
   role: string;
   bio: string;
@@ -88,11 +92,21 @@ function PersonCard({
 }) {
   return (
     <div className="flex flex-col flex-1 min-w-[200px]">
-      <div
-        className={`flex items-center justify-center w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full ${bg} ${fg} shrink-0`}
-      >
-        <span className="font-display font-medium text-[22px]">{initials}</span>
-      </div>
+      {photo ? (
+        <Image
+          src={photo}
+          alt={name}
+          width={72}
+          height={72}
+          className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full object-cover shrink-0"
+        />
+      ) : (
+        <div
+          className={`flex items-center justify-center w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full ${bg} ${fg} shrink-0`}
+        >
+          <span className="font-display font-medium text-[22px]">{initials}</span>
+        </div>
+      )}
       <h3 className="font-display font-medium text-[20px] mt-5">{name}</h3>
       <span className="font-semibold text-[13px] text-sage mt-1">{role}</span>
       <p className="text-[14px] leading-relaxed opacity-70 mt-3 max-w-xs">{bio}</p>
@@ -105,7 +119,7 @@ export default function About() {
     <main className="flex flex-col w-full">
       <Nav links={navLinks} ctaLabel="Join BeHeld" ctaHref="/apply" ctaColor="ochre" />
 
-      <section className="flex flex-col items-center w-full px-6 sm:px-16 py-24 sm:py-28 text-center">
+      <section className="flex flex-col items-start w-full px-6 sm:px-16 py-24 sm:py-28 text-left">
         <span className="font-semibold text-[13px] tracking-[0.08em] uppercase text-sage">
           About BeHeld
         </span>
@@ -124,7 +138,7 @@ export default function About() {
           Our team
         </span>
         <h2 className="font-display font-medium text-[32px] sm:text-[44px] leading-tight tracking-tight max-w-xl mt-5">
-          The people building BeHeld day to day.
+          The people behind BeHeld.
         </h2>
         <div className="flex flex-col sm:flex-row flex-wrap gap-12 mt-16">
           {team.map((m) => (
