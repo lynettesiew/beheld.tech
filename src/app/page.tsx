@@ -22,7 +22,7 @@ const pathways = [
     number: "02",
     title: "Earn beyond your career",
     body: "Turn your expertise and ideas into independent income through consulting, digital products and entrepreneurship.",
-    tint: "bg-[#EEDCC0]",
+    tint: "bg-[#ECDFC1]",
     border: "border-ochre",
     numberColor: "text-ochre",
   },

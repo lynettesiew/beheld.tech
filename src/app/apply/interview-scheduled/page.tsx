@@ -35,11 +35,11 @@ export default function InterviewScheduled() {
           link is on its way to your inbox.
         </p>
 
-        <div className="flex items-start gap-3 max-w-md p-4 bg-[#EEDCC0] rounded-lg mt-10 text-left">
+        <div className="flex items-start gap-3 max-w-md p-4 bg-[#ECDFC1] rounded-lg mt-10 text-left">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0 mt-0.5">
             <path
               d="M5 13l4 4L19 7"
-              stroke="#C98A3B"
+              stroke="#C9941F"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
