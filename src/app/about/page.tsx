@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 const navLinks = [
   { label: "Community", href: "/#community" },
   { label: "About", href: "/about", active: true },
-  { label: "Platform", href: "#platform" },
+  { label: "Events", href: "/events" },
+  { label: "Membership", href: "/membership" },
 ];
 
 const team = [

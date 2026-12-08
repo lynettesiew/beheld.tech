@@ -60,6 +60,9 @@ backend. Before launch:
 - **Interview scheduling** needs a real Calendly (or similar) embed/link.
 - **Payment link** for the remaining membership balance, sent after approval,
   needs to be generated via Stripe.
+- **Events page** (`/events`) embeds a Luma calendar via iframe. Swap
+  `LUMA_CALENDAR_EMBED_SRC` in `src/app/events/page.tsx` for your real Luma
+  calendar's embed URL (found under your calendar's Share settings on Luma).
 - Team/board photos in `/about` are placeholder initials — swap in real
   headshots when available.
 - The "62 of 100 founding spots claimed" counter on `/membership` is

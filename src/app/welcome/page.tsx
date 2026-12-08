@@ -67,7 +67,7 @@ export default function Welcome() {
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-7 w-full px-6 sm:px-16 py-20">
         <Link
-          href="#"
+          href="/events"
           className="flex items-center px-8 py-4 bg-ochre text-ink rounded-full font-semibold text-[17px]"
         >
           View upcoming events

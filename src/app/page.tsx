@@ -4,8 +4,8 @@ import Link from "next/link";
 
 const navLinks = [
   { label: "Community", href: "#community" },
-  { label: "Platform", href: "#platform" },
-  { label: "Roadmap", href: "#roadmap" },
+  { label: "Events", href: "/events" },
+  { label: "Membership", href: "/membership" },
 ];
 
 const pathways = [
@@ -198,7 +198,7 @@ export default function Home() {
             to help women get unstuck and move ideas forward.
           </p>
           <Link
-            href="#"
+            href="/events"
             className="font-semibold text-[17px] underline decoration-hairline underline-offset-4 mt-8"
           >
             Explore activities
