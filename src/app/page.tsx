@@ -159,8 +159,8 @@ export default function Home() {
           Our mission
         </span>
         <p className="font-display italic text-[28px] sm:text-[48px] leading-snug text-bone max-w-4xl mt-7">
-          To equip women in tech with the skills, connections and
-          opportunities to build, own and monetize what they create.
+          To help women in tech leverage what they have into financial
+          power.
         </p>
       </section>
 
