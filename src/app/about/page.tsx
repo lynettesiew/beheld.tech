@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "About — BeHeld",
+  description:
+    "BeHeld is run by operators and guided by a board of women who've built careers, companies and capital.",
+};
 
 const navLinks = [
   { label: "Community", href: "/#community" },

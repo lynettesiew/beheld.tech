@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Membership — BeHeld",
+  description:
+    "The system, the accountability and the price you'll never see again — $299/year, locked in for life as one of the Founding 100.",
+};
 
 const navLinks = [
   { label: "Community", href: "/#community" },

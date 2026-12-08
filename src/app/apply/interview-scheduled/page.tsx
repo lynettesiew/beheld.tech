@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+
+export const metadata: Metadata = {
+  title: "Interview Scheduled — BeHeld",
+  robots: { index: false },
+};
 
 export default function InterviewScheduled() {
   return (

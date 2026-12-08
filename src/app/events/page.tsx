@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Events — BeHeld",
+  description:
+    "Hackathons, workshops and sessions for women in tech — RSVP to upcoming BeHeld events.",
+};
 
 const navLinks = [
   { label: "Community", href: "/#community" },

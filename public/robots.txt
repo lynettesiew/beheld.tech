@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /apply/received
+Disallow: /apply/interview-scheduled
+Disallow: /welcome
+
+Sitemap: https://beheld.tech/sitemap.xml
