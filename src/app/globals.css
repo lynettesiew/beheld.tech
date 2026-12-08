@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --color-bone: #f4f0e4;
+  --color-hairline: #dcd5c3;
+  --color-ink: #1e2117;
+  --color-moss: #3f5435;
+  --color-sage: #7c8f68;
+  --color-ochre: #c98a3b;
+}
+
+@theme inline {
+  --color-bone: var(--color-bone);
+  --color-hairline: var(--color-hairline);
+  --color-ink: var(--color-ink);
+  --color-moss: var(--color-moss);
+  --color-sage: var(--color-sage);
+  --color-ochre: var(--color-ochre);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
