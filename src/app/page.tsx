@@ -103,6 +103,21 @@ export default function Home() {
           build greater financial independence, within and beyond their
           careers.
         </p>
+        <div className="flex items-center justify-center flex-wrap gap-x-3.5 gap-y-1.5 max-w-xl mt-5">
+          {[
+            "Software engineers",
+            "Data engineers",
+            "ML engineers",
+            "Product managers",
+            "Product designers",
+          ].map((role) => (
+            <span key={role} className="flex items-center gap-3.5">
+              <span className="font-semibold text-[14px] text-sage">{role}</span>
+              <span className="w-[3px] h-[3px] rounded-full bg-hairline" />
+            </span>
+          ))}
+          <span className="font-semibold italic text-[14px] text-sage">and beyond</span>
+        </div>
         <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 mt-10">
           <Link
             href="/apply"
