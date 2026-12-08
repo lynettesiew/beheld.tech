@@ -63,11 +63,11 @@ function RadioRow({
     <button
       type="button"
       onClick={onSelect}
-      className={`flex items-center justify-between gap-3 w-full px-4 py-3.5 rounded-lg text-left ${
+      className={`flex items-center flex-wrap justify-between gap-x-3 gap-y-2 w-full px-4 py-3.5 rounded-lg text-left ${
         selected ? "bg-[#EEF1E9] border-2 border-moss" : "bg-white border border-hairline"
       }`}
     >
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 min-w-0">
         <span
           className={`flex items-center justify-center w-[18px] h-[18px] rounded-full border-2 shrink-0 ${
             selected ? "border-moss" : "border-hairline"
