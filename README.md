@@ -49,17 +49,35 @@ npm run dev
 
 Then open <http://localhost:3000>.
 
+## Backend: application → charge → CRM
+
+The `/apply` flow is wired to a real backend:
+
+1. Steps 1–2 collect profile, goals and plan in client state (no submission
+   yet).
+2. Step 3 calls `POST /api/create-payment-intent`, which creates a Stripe
+   PaymentIntent for $5 with the applicant's data attached as `metadata`, and
+   renders Stripe's `PaymentElement` to collect card details (card data never
+   touches our server — Stripe Elements handles it directly).
+3. On a successful charge, Stripe calls `POST /api/webhooks/stripe`. That
+   handler verifies the webhook signature, reads the application data back
+   out of the PaymentIntent's metadata, and creates/updates a HubSpot contact
+   via `src/lib/hubspot.ts`.
+
+See `.env.local.example` for required environment variables and the HubSpot
+setup steps (private app + custom contact properties) needed before the
+HubSpot side works. Without `HUBSPOT_ACCESS_TOKEN` set, the webhook logs a
+warning and skips HubSpot instead of failing — so the Stripe charge can be
+tested independently.
+
+**Still manual, by design** (per the "Form → HubSpot + $5 charge only" scope):
+reviewing applications, sending the Calendly link, and charging/crediting the
+remaining membership balance all happen from the Stripe/HubSpot dashboards,
+not through additional automation here.
+
 ## What's still a placeholder
 
-This is a front-end build of the design — forms are not yet wired to a real
-backend. Before launch:
-
-- **Application form** (`/apply`) needs to post to a CRM (e.g. HubSpot) and
-  create a Stripe charge for the $5 reservation fee (SetupIntent/charge, not
-  implemented here).
 - **Interview scheduling** needs a real Calendly (or similar) embed/link.
-- **Payment link** for the remaining membership balance, sent after approval,
-  needs to be generated via Stripe.
 - Team/board photos in `/about` are placeholder initials — swap in real
   headshots when available.
 - The "62 of 100 founding spots claimed" counter on `/membership` is
